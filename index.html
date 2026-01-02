@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Governance Decision Framework - Executive Brief</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: #2c3e50;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .executive-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            grid-template-rows: auto auto auto;
+            grid-template-areas: 
+                "dashboard header"
+                "dashboard main"
+                "dashboard footer";
+            gap: 25px;
+            min-height: 95vh;
+        }
+        
+        @media (max-width: 1024px) {
+            .executive-container {
+                grid-template-columns: 1fr;
+                grid-template-areas: 
+                    "header"
+                    "dashboard"
+                    "main"
+                    "footer";
+            }
+        }
+        
+        /* HEADER */
+        .executive-header {
+            grid-area: header;
+            background: white;
+            border-radius: 16px;
+            padding: 25px 30px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+            border-left: 5px solid #3498db;
+            margin-bottom: 10px;
+        }
+        
+        .executive-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .executive-subtitle {
+            font-size: 1.1rem;
+            color: #7f8c8d;
+            font-weight: 400;
+            margin-bottom: 15px;
+        }
+        
+        .executive-meta {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 15px;
+            border-top: 1px solid #ecf0f1;
+            font-size: 0.9rem;
+            color: #95a5a6;
+        }
+        
+        /* DASHBOARD SIDEBAR */
+        .executive-dashboard {
+            grid-area: dashboard;
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+            display: flex;
+            flex-direction: column;
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+        
+        .dashboard-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #ecf0f1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .risk-meter {
+            margin-bottom: 30px;
+        }
+        
+        .risk-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .risk-bar {
+            height: 10px;
+            background: #ecf0f1;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        
+        .risk-fill {
+            height: 100%;
+            width: 65%;
+            background: linear-gradient(90deg, #2ecc71 0%, #f39c12 50%, #e74c3c 100%);
+            border-radius: 5px;
+        }
+        
+        .risk-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: #95a5a6;
+        }
+        
+        .decision-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .decision-card {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 15px;
+            border-left: 4px solid #3498db;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .decision-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.1);
+            background: white;
+        }
+        
+        .decision-card.active {
+            background: white;
+            border-left-color: #2ecc71;
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.1);
+        }
+        
+        .decision-card-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .decision-card-desc {
+            font-size: 0.85rem;
+            color: #7f8c8d;
+        }
+        
+        .executive-summary {
+            background: linear-gradient(135deg, #f8fafc 0%, #e8f4fc 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: auto;
+            border: 1px solid #e1e8ed;
+        }
+        
+        .summary-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .summary-text {
+            font-size: 0.9rem;
+            color: #5d6d7e;
+            line-height: 1.5;
+        }
+        
+        /* MAIN CONTENT */
+        .executive-main {
+            grid-area: main;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+        }
+        
+        @media (max-width: 768px) {
+            .executive-main {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .executive-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s ease;
+        }
+        
+        .executive-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f1f8ff;
+        }
+        
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: white;
+        }
+        
+        .icon-blue { background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); }
+        .icon-green { background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%); }
+        .icon-red { background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); }
+        .icon-purple { background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%); }
+        .icon-orange { background: linear-gradient(135deg, #e67e22 0%, #d35400 100%); }
+        
+        .card-risk {
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+        
+        .risk-low { background: #e8f6f3; color: #27ae60; }
+        .risk-medium { background: #fef9e7; color: #f39c12; }
+        .risk-high { background: #fdedec; color: #e74c3c; }
+        
+        /* MATRIX VISUALIZATION */
+        .matrix-container {
+            margin: 20px 0;
+        }
+        
+        .matrix-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+        
+        .matrix-cell {
+            border-radius: 10px;
+            padding: 20px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            min-height: 120px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .matrix-cell:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .cell-ai { background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); }
+        .cell-human { background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%); }
+        .cell-prohibited { background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); }
+        
+        .cell-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+        
+        .cell-desc {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+        
+        /* DECISION TABLE */
+        .decision-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .decision-table th {
+            background: #f8fafc;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #2c3e50;
+            border-bottom: 2px solid #ecf0f1;
+        }
+        
+        .decision-table td {
+            padding: 15px;
+            border-bottom: 1px solid #ecf0f1;
+            color: #5d6d7e;
+        }
+        
+        .decision-table tr:hover {
+            background: #f8fafc;
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .status-approved { background: #2ecc71; }
+        .status-monitor { background: #f39c12; }
+        .status-restricted { background: #e74c3c; }
+        
+        /* ACTION STEPS */
+        .action-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .action-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 10px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .action-step.done {
+            border-left-color: #2ecc71;
+            background: #f0f9f4;
+        }
+        
+        .action-step-number {
+            background: #3498db;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+        
+        .action-step.done .action-step-number {
+            background: #2ecc71;
+        }
+        
+        .action-step-content h4 {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+        
+        .action-step-content p {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+        
+        /* FOOTER */
+        .executive-footer {
+            grid-area: footer;
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .next-steps {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #5d6d7e;
+            border: 1px solid #e1e8ed;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2980b9 0%, #2471a3 100%);
+        }
+        
+        .btn-secondary:hover {
+            background: #f1f3f4;
+        }
+        
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 700px;
+            padding: 30px;
+            position: relative;
+            animation: modalFade 0.3s ease;
+        }
+        
+        @keyframes modalFade {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #95a5a6;
+        }
+        
+        .modal-body {
+            max-height: 60vh;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        
+        .modal-footer {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #ecf0f1;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+    <div class="executive-container">
+        <!-- HEADER -->
+        <header class="executive-header">
+            <h1 class="executive-title">
+                <i class="fas fa-brain"></i>
+                AI Governance Decision Framework
+            </h1>
+            <div class="executive-subtitle">
+                Strategic framework for allocating cognitive authority between AI systems and human judgment in educational contexts
+            </div>
+            <div class="executive-meta">
+                <div><i class="fas fa-user-tie"></i> Executive Decision Brief</div>
+                <div><i class="fas fa-calendar-alt"></i> Updated: Q4 2024</div>
+                <div><i class="fas fa-chart-line"></i> Risk Level: Medium-High</div>
+            </div>
+        </header>
+        
+        <!-- DASHBOARD SIDEBAR -->
+        <aside class="executive-dashboard">
+            <div class="dashboard-title">
+                <i class="fas fa-tachometer-alt"></i>
+                Decision Dashboard
+            </div>
+            
+            <div class="risk-meter">
+                <div class="risk-title">
+                    <span>Delegation Risk Index</span>
+                    <span>65%</span>
+                </div>
+                <div class="risk-bar">
+                    <div class="risk-fill"></div>
+                </div>
+                <div class="risk-labels">
+                    <span>Low</span>
+                    <span>Medium</span>
+                    <span>High</span>
+                </div>
+            </div>
+            
+            <div class="decision-cards">
+                <div class="decision-card active" data-target="matrix">
+                    <div class="decision-card-title">
+                        <i class="fas fa-th"></i>
+                        Authority Matrix
+                    </div>
+                    <div class="decision-card-desc">Clear boundaries for AI vs. human responsibility</div>
+                </div>
+                
+                <div class="decision-card" data-target="risks">
+                    <div class="decision-card-title">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Risk Assessment
+                    </div>
+                    <div class="decision-card-desc">Identified vulnerabilities and mitigation strategies</div>
+                </div>
+                
+                <div class="decision-card" data-target="policy">
+                    <div class="decision-card-title">
+                        <i class="fas fa-file-contract"></i>
+                        Policy Decisions
+                    </div>
+                    <div class="decision-card-desc">Required institutional policy changes</div>
+                </div>
+                
+                <div class="decision-card" data-target="implementation">
+                    <div class="decision-card-title">
+                        <i class="fas fa-road"></i>
+                        Implementation Roadmap
+                    </div>
+                    <div class="decision-card-desc">90-day action plan for governance rollout</div>
+                </div>
+            </div>
+            
+            <div class="executive-summary">
+                <div class="summary-title">
+                    <i class="fas fa-lightbulb"></i>
+                    Key Insight
+                </div>
+                <div class="summary-text">
+                    AI should accelerate cognition up to analysis, but human authority must govern wherever judgment, behavior change, or real-world impact is involved.
+                </div>
+            </div>
+        </aside>
+        
+        <!-- MAIN CONTENT -->
+        <main class="executive-main">
+            <!-- AUTHORITY MATRIX CARD -->
+            <div class="executive-card" id="matrix-card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <div class="card-icon icon-blue">
+                            <i class="fas fa-th"></i>
+                        </div>
+                        Cognitive Authority Matrix
+                    </div>
+                    <div class="card-risk risk-medium">Requires Policy Definition</div>
+                </div>
+                
+                <p class="card-description">Clear boundaries for AI delegation based on Bloom's Taxonomy and Kirkpatrick Model integration.</p>
+                
+                <div class="matrix-container">
+                    <div class="matrix-grid">
+                        <div class="matrix-cell cell-ai" data-modal="ai-zone">
+                            <div class="cell-title">AI-Supported Zone</div>
+                            <div class="cell-desc">Permissible AI Assistance</div>
+                            <div style="margin-top: 10px; font-size: 0.8rem;">
+                                <i class="fas fa-check-circle"></i> Low Risk
+                            </div>
+                        </div>
+                        
+                        <div class="matrix-cell cell-human" data-modal="human-zone">
+                            <div class="cell-title">Human-Governed Zone</div>
+                            <div class="cell-desc">Restricted AI Use</div>
+                            <div style="margin-top: 10px; font-size: 0.8rem;">
+                                <i class="fas fa-exclamation-triangle"></i> Medium Risk
+                            </div>
+                        </div>
+                        
+                        <div class="matrix-cell cell-prohibited" data-modal="prohibited-zone">
+                            <div class="cell-title">Prohibited Zone</div>
+                            <div class="cell-desc">No AI Delegation</div>
+                            <div style="margin-top: 10px; font-size: 0.8rem;">
+                                <i class="fas fa-ban"></i> High Risk
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="action-steps">
+                    <div class="action-step">
+                        <div class="action-step-number">1</div>
+                        <div class="action-step-content">
+                            <h4>Define Authority Boundaries</h4>
+                            <p>Establish clear cognitive ceilings for AI use in academic contexts</p>
+                        </div>
+                    </div>
+                    <div class="action-step">
+                        <div class="action-step-number">2</div>
+                        <div class="action-step-content">
+                            <h4>Assign Human Accountability</h4>
+                            <p>Name responsible individuals for all AI-assisted decisions</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- RISK ASSESSMENT CARD -->
+            <div class="executive-card" id="risks-card" style="display: none;">
+                <div class="card-header">
+                    <div class="card-title">
+                        <div class="card-icon icon-red">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        Risk Assessment
+                    </div>
+                    <div class="card-risk risk-high">Active Monitoring Required</div>
+                </div>
+                
+                <table class="decision-table">
+                    <thead>
+                        <tr>
+                            <th>Risk Area</th>
+                            <th>Level</th>
+                            <th>Impact</th>
+                            <th>Mitigation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <span class="status-indicator status-restricted"></span>
+                                Accountability Gap
+                            </td>
+                            <td>High</td>
+                            <td>Academic integrity erosion</td>
+                            <td>Named human authority</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="status-indicator status-monitor"></span>
+                                Cognitive Authority Delegation
+                            </td>
+                            <td>Medium</td>
+                            <td>Loss of human judgment</td>
+                            <td>Clear cognitive ceilings</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="status-indicator status-restricted"></span>
+                                Fluent but Brittle Explanations
+                            </td>
+                            <td>High</td>
+                            <td>Mistaking performance for learning</td>
+                            <td>Human validation required</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="status-indicator status-monitor"></span>
+                                Context-Blind Decisions
+                            </td>
+                            <td>Medium</td>
+                            <td>Real-world misapplication</td>
+                            <td>Human oversight at transfer points</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="action-steps">
+                    <div class="action-step done">
+                        <div class="action-step-number">✓</div>
+                        <div class="action-step-content">
+                            <h4>Risk Identification Complete</h4>
+                            <p>All major risk areas have been identified and categorized</p>
+                        </div>
+                    </div>
+                    <div class="action-step">
+                        <div class="action-step-number">2</div>
+                        <div class="action-step-content">
+                            <h4>Mitigation Strategy Development</h4>
+                            <p>Develop institution-specific mitigation protocols</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- POLICY DECISIONS CARD -->
+            <div class="executive-card" id="policy-card" style="display: none;">
+                <div class="card-header">
+                    <div class="card-title">
+                        <div class="card-icon icon-purple">
+                            <i class="fas fa-file-contract"></i>
+                        </div>
+                        Policy Decisions Required
+                    </div>
+                    <div class="card-risk risk-medium">Board Approval Needed</div>
+                </div>
+                
+                <div class="action-steps">
+                    <div class="action-step">
+                        <div class="action-step-number">1</div>
+                        <div class="action-step-content">
+                            <h4>Establish AI Governance Committee</h4>
+                            <p>Cross-functional team with authority to set and enforce AI policies</p>
+                            <div style="margin-top: 8px; font-size: 0.85rem; color: #3498db;">
+                                <i class="fas fa-clock"></i> Decision Deadline: 30 days
+                            </div>
+                        </div>
+                    </div>
+                    <div class="action-step">
+                        <div class="action-step-number">2</div>
+                        <div class="action-step-content">
+                            <h4>Define Cognitive Ceilings Policy</h4>
+                            <p>Formal policy capping AI use below evaluation and creation levels</p>
+                            <div style="margin-top: 8px; font-size: 0.85rem; color: #3498db;">
+                                <i class="fas fa-clock"></i> Decision Deadline: 45 days
+                            </div>
+                        </div>
+                    </div>
+                    <div class="action-step">
+                        <div class="action-step-number">3</div>
+                        <div class="action-step-content">
+                            <h4>Implement Human Accountability Protocol</h4>
+                            <p>Require named human authority for all AI-assisted academic decisions</p>
+                            <div style="margin-top: 8px; font-size: 0.85rem; color: #3498db;">
+                                <i class="fas fa-clock"></i> Decision Deadline: 60 days
+                            </div>
+                        </div>
+                    </div>
+                    <div class="action-step">
+                        <div class="action-step-number">4</div>
+                        <div class="action-step-content">
+                            <h4>Create AI Output Validation Process</h4>
+                            <p>Formal process requiring human validation of all AI-generated academic content</p>
+                            <div style="margin-top: 8px; font-size: 0.85rem; color: #3498db;">
+                                <i class="fas fa-clock"></i> Decision Deadline: 75 days
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- IMPLEMENTATION ROADMAP CARD -->
+            <div class="executive-card" id="implementation-card" style="display: none;">
+                <div class="card-header">
+                    <div class="card-title">
+                        <div class="card-icon icon-orange">
+                            <i class="fas fa-road"></i>
+                        </div>
+                        Implementation Roadmap
+                    </div>
+                    <div class="card-risk risk-low">On Track</div>
+                </div>
+                
+                <table class="decision-table">
+                    <thead>
+                        <tr>
+                            <th>Phase</th>
+                            <th>Timeline</th>
+                            <th>Key Deliverables</th>
+                            <th>Owner</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Foundation</td>
+                            <td>Month 1</td>
+                            <td>Governance committee formed, initial policy drafted</td>
+                            <td>Chief Academic Officer</td>
+                        </tr>
+                        <tr>
+                            <td>Policy Development</td>
+                            <td>Month 2</td>
+                            <td>Final policies approved, accountability framework established</td>
+                            <td>AI Governance Committee</td>
+                        </tr>
+                        <tr>
+                            <td>Pilot Implementation</td>
+                            <td>Month 3</td>
+                            <td>Pilot departments implement framework, feedback collected</td>
+                            <td>Department Heads</td>
+                        </tr>
+                        <tr>
+                            <td>Full Rollout</td>
+                            <td>Months 4-6</td>
+                            <td>Institution-wide implementation, training completed</td>
+                            <td>Implementation Team</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div style="margin-top: 20px; padding: 15px; background: #f0f7ff; border-radius: 10px; border-left: 4px solid #3498db;">
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                        <i class="fas fa-bullseye" style="color: #3498db;"></i>
+                        <h4 style="font-weight: 600; color: #2c3e50;">Success Metrics</h4>
+                    </div>
+                    <div style="font-size: 0.9rem; color: #5d6d7e;">
+                        • 100% of AI-assisted decisions have named human authority<br>
+                        • Zero instances of AI acting as final authority in prohibited zones<br>
+                        • 90%+ faculty compliance with cognitive ceiling policies
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- FOOTER -->
+        <footer class="executive-footer">
+            <div>
+                <div style="font-size: 0.9rem; color: #95a5a6; margin-bottom: 5px;">Framework Status</div>
+                <div style="font-weight: 600; color: #2c3e50;">Ready for Executive Decision</div>
+            </div>
+            
+            <div class="next-steps">
+                <button class="btn btn-secondary" id="download-btn">
+                    <i class="fas fa-download"></i> Download Brief
+                </button>
+                <button class="btn btn-primary" id="schedule-btn">
+                    <i class="fas fa-calendar-check"></i> Schedule Decision Meeting
+                </button>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- MODALS -->
+    <div class="modal" id="ai-zone-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">AI-Supported Zone Details</h3>
+                <button class="modal-close" data-modal="ai-zone">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h4 style="margin-bottom: 15px; color: #3498db;">Permissible AI Assistance</h4>
+                <p>This zone represents areas where AI can safely accelerate cognitive processes without assuming authority.</p>
+                
+                <div style="background: #f0f7ff; padding: 15px; border-radius: 8px; margin: 15px 0;">
+                    <strong>Bloom's Levels:</strong> Remember, Understand, Apply, Analyze<br>
+                    <strong>Kirkpatrick Levels:</strong> Reaction, Learning<br>
+                    <strong>AI Role:</strong> Generate, explain, scaffold, simulate<br>
+                    <strong>Human Role:</strong> Validate, contextualize, decide
+                </div>
+                
+                <h5 style="margin: 15px 0 10px 0; color: #2c3e50;">Examples:</h5>
+                <ul style="padding-left: 20px; margin-bottom: 15px;">
+                    <li>AI-generated practice questions</li>
+                    <li>Personalized learning path recommendations</li>
+                    <li>Content summarization and explanation</li>
+                    <li>Data analysis and pattern identification</li>
+                </ul>
+                
+                <div style="background: #e8f6f3; padding: 12px; border-radius: 8px; margin-top: 15px;">
+                    <i class="fas fa-check-circle" style="color: #27ae60; margin-right: 8px;"></i>
+                    <strong>Governance Position:</strong> AI acts as cognitive accelerator, not authority. Human validation required.
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-modal="ai-zone">Close</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="human-zone-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Human-Governed Zone Details</h3>
+                <button class="modal-close" data-modal="human-zone">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h4 style="margin-bottom: 15px; color: #2ecc71;">Restricted AI Use</h4>
+                <p>This zone represents cognitive levels where human judgment must prevail and AI use is strictly limited.</p>
+                
+                <div style="background: #f0f9f4; padding: 15px; border-radius: 8px; margin: 15px 0;">
+                    <strong>Bloom's Levels:</strong> Evaluate, Create<br>
+                    <strong>Kirkpatrick Levels:</strong> Behavior, Results<br>
+                    <strong>AI Role:</strong> Optional stimulus or contrast only<br>
+                    <strong>Human Role:</strong> Judge, author, justify, and own outcomes
+                </div>
+                
+                <h5 style="margin: 15px 0 10px 0; color: #2c3e50;">Examples:</h5>
+                <ul style="padding-left: 20px; margin-bottom: 15px;">
+                    <li>Final evaluation of student work</li>
+                    <li>Curriculum design and learning outcome definition</li>
+                    <li>Assessment of real-world application of learning</li>
+                    <li>Ethical judgment calls in academic contexts</li>
+                </ul>
+                
+                <div style="background: #fef9e7; padding: 12px; border-radius: 8px; margin-top: 15px;">
+                    <i class="fas fa-exclamation-triangle" style="color: #f39c12; margin-right: 8px;"></i>
+                    <strong>Governance Position:</strong> Delegation without oversight constitutes governance failure. AI may provide contrasting perspectives but not final judgments.
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-modal="human-zone">Close</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="prohibited-zone-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Prohibited Zone Details</h3>
+                <button class="modal-close" data-modal="prohibited-zone">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h4 style="margin-bottom: 15px; color: #e74c3c;">No AI Delegation</h4>
+                <p>This zone represents areas where AI must never have authority or where its use requires extreme caution.</p>
+                
+                <div style="background: #fdedec; padding: 15px; border-radius: 8px; margin: 15px 0;">
+                    <strong>Risk Indicators:</strong><br>
+                    • AI outputs treated as final decisions<br>
+                    • No named human accountable for outcomes<br>
+                    • No rationale traceability for AI-assisted decisions<br>
+                    • AI acting beyond its cognitive ceiling
+                </div>
+                
+                <h5 style="margin: 15px 0 10px 0; color: #2c3e50;">Examples of Prohibited Delegation:</h5>
+                <ul style="padding-left: 20px; margin-bottom: 15px;">
+                    <li>AI making final grading decisions without human review</li>
+                    <li>AI-designed curriculum adopted without human validation</li>
+                    <li>AI evaluations of student potential or capabilities</li>
+                    <li>AI decisions with ethical implications made autonomously</li>
+                </ul>
+                
+                <div style="background: #fdedec; padding: 12px; border-radius: 8px; margin-top: 15px;">
+                    <i class="fas fa-ban" style="color: #e74c3c; margin-right: 8px;"></i>
+                    <strong>Governance Position:</strong> Institutional policies should explicitly prohibit AI from having final authority in this zone to maintain academic integrity.
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-modal="prohibited-zone">Close</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Dashboard navigation
+        document.querySelectorAll('.decision-card').forEach(card => {
+            card.addEventListener('click', function() {
+                // Remove active class from all cards
+                document.querySelectorAll('.decision-card').forEach(c => {
+                    c.classList.remove('active');
+                });
+                
+                // Add active class to clicked card
+                this.classList.add('active');
+                
+                // Hide all cards
+                document.querySelectorAll('.executive-card').forEach(card => {
+                    card.style.display = 'none';
+                });
+                
+                // Show selected card
+                const target = this.getAttribute('data-target');
+                document.getElementById(`${target}-card`).style.display = 'block';
+            });
+        });
+        
+        // Matrix cell click handlers
+        document.querySelectorAll('.matrix-cell').forEach(cell => {
+            cell.addEventListener('click', function() {
+                const modalId = this.getAttribute('data-modal');
+                document.getElementById(`${modalId}-modal`).style.display = 'flex';
+            });
+        });
+        
+        // Modal close handlers
+        document.querySelectorAll('.modal-close, .btn-secondary[data-modal]').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const modalId = this.getAttribute('data-modal');
+                document.getElementById(`${modalId}-modal`).style.display = 'none';
+            });
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        });
+        
+        // Action buttons
+        document.getElementById('download-btn').addEventListener('click', function() {
+            alert('Executive brief download initiated. This would typically generate a PDF report.');
+        });
+        
+        document.getElementById('schedule-btn').addEventListener('click', function() {
+            alert('Scheduling modal would open here for executive decision meeting scheduling.');
+        });
+        
+        // Initialize with first card active
+        document.querySelector('.decision-card.active').click();
+    </script>
+</body>
+</html>
